@@ -4,9 +4,11 @@
   <img src="assets/banner.png" width="90%" alt="暹罗译本 · 戴着监听耳机在播客麦克风旁整理 A4 文稿的像素风暹罗猫">
 </p>
 
-> An Agent Skill for **Antigravity / Claude Code / Codex / Cursor** that turns any English or bilingual **podcast, interview, roundtable (圆桌), fireside chat, or local audio/video recording** into a faithful, full-length, publication-grade **A4 Chinese PDF transcript** — preserving English technical terms and protecting OOV hotwords from ASR errors.
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="#安装方式">安装</a> · <a href="#使用示例">使用示例</a> · <a href="LICENSE">MIT</a>
+</p>
 
-将任意英文或双语**播客、深度访谈、圆桌对话、炉边谈话或本地音视频录音**，端到端整理为**保留原始英文术语、修正 ASR 听错词、带说话人标注与双栏目录的极简黑白出版级 A4 中文 PDF 文字稿**。
+> 将任意英文或双语**播客、深度访谈、圆桌对话、炉边谈话或本地音视频录音**，端到端整理为**保留原始英文术语、修正 ASR 听错词、带说话人标注与双栏目录的极简黑白出版级 A4 中文 PDF 文字稿**（兼容 Antigravity / Claude Code / Codex / Cursor）。
 
 ### A4 PDF 排版效果预览
 
@@ -14,7 +16,7 @@
 
 ---
 
-## Why This Skill? / 和常见摘要 Skill 有什么区别？
+## 为什么做这个 Skill？
 
 社区里大部分 YouTube / 播客 Skill 只做“拉字幕 → 出 Markdown 摘要”，但在深度技术精读场景下经常遇到 4 个痛点：
 
@@ -27,7 +29,7 @@
 
 ---
 
-## Architecture / 三级输入路由架构
+## 三级输入路由架构
 
 ```text
 Input (Link / Screenshot / Topic / Local Audio & Video)
@@ -50,7 +52,7 @@ Input (Link / Screenshot / Topic / Local Audio & Video)
 
 ---
 
-## Bidirectional Hotword Protection / 双向热词保护（KeyASRBench 启发）
+## 双向热词保护（KeyASRBench 启发）
 
 在真实语音转写中，即便整体 WER/MER 很低，专有名词、产品名、版本号与新词的整短语错误率（Keyword Error Rate, KER）依然居高不下（参见 [KeyASRBench, arXiv:2611.10852](https://arxiv.org/abs/2611.10852)）。且大模型在后处理时，容易用旧先验把新词“反向改错”（例如把 `OpenClaw` 改回 `OpenCloud`）。
 
@@ -74,7 +76,7 @@ Input (Link / Screenshot / Topic / Local Audio & Video)
 
 ---
 
-## Installation / 安装方式
+## 安装方式
 
 ### 1. 安装 Skill
 
@@ -111,7 +113,7 @@ bash ./scripts/setup.sh
 
 ---
 
-## Usage / 使用示例
+## 使用示例
 
 安装后，在 Antigravity / Claude Code / Codex 中直接用自然语言触发即可：
 
@@ -137,12 +139,13 @@ bash ./scripts/render_pdf.sh /tmp/transcript_zh.html /tmp/output.pdf
 
 ---
 
-## Repository Structure / 目录结构
+## 目录结构
 
 ```text
 interview-transcript-zh-pdf/
 ├── SKILL.md                     # Agent Skill 核心工作流与约束规则
-├── README.md                    # 项目说明文档
+├── README.md                    # 中文项目说明
+├── README.en.md                 # English documentation
 ├── LICENSE                      # MIT License
 ├── .gitignore
 ├── assets/
