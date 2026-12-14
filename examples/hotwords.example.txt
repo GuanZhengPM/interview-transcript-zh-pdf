@@ -1,0 +1,10 @@
+# Example protected hotwords / OOV terms (one per line)
+# Used by scripts/transcribe_local.py --hotwords-file
+KeyASRBench
+iPhone Duo
+OpenClaw
+Antigravity
+SWE-bench
+FrontierCode
+Terminal-Bench Science
+post-training

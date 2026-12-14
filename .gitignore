@@ -1,0 +1,22 @@
+# Python & local ASR virtualenv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Generated outputs & scratch files
+*.pdf
+*.aiff
+*.wav
+*.mp3
+*.m4a
+*.mp4
+tmp/
+scratch/
+out_*.txt

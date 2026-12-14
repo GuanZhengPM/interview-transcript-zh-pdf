@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ZH_TITLE}} — 完整中文文字稿</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 20mm 18mm 20mm 18mm;
+      @bottom-center {
+        content: counter(page) " / " counter(pages);
+        font-family: "SF Mono", Menlo, Consolas, monospace;
+        font-size: 8.5pt;
+        color: #888888;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 10.3pt;
+      line-height: 1.78;
+      color: #18181b;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .doc-header {
+      border-bottom: 1.5px solid #18181b;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kicker {
+      font-size: 8.8pt;
+      font-weight: 500;
+      color: #71717a;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
+    }
+
+    h1.doc-title {
+      font-size: 19.5pt;
+      line-height: 1.32;
+      font-weight: 700;
+      color: #09090b;
+      margin: 0 0 5px 0;
+    }
+
+    .doc-subtitle {
+      font-size: 10.2pt;
+      color: #71717a;
+      margin: 0 0 10px 0;
+    }
+
+    .meta-line {
+      font-size: 9pt;
+      color: #52525b;
+      line-height: 1.6;
+    }
+
+    .meta-line strong { color: #18181b; font-weight: 600; }
+    .meta-line .sep { color: #d4d4d8; margin: 0 7px; }
+    .meta-line a { color: #18181b; text-decoration: underline; text-underline-offset: 2px; }
+
+    .highlights-box {
+      background: #fafafa;
+      border-left: 3px solid #18181b;
+      padding: 11px 16px;
+      margin-bottom: 16px;
+    }
+
+    .highlights-box h2 {
+      font-size: 10.5pt;
+      margin: 0 0 6px 0;
+      color: #09090b;
+      font-weight: 700;
+    }
+
+    .highlights-box ul {
+      margin: 0;
+      padding-left: 17px;
+      font-size: 9.4pt;
+      color: #3f3f46;
+    }
+
+    .highlights-box li { margin-bottom: 3px; }
+    .highlights-box li:last-child { margin-bottom: 0; }
+
+    .chapters-strip {
+      border-top: 1px solid #e4e4e7;
+      border-bottom: 1px solid #e4e4e7;
+      padding: 10px 2px;
+      margin-bottom: 20px;
+      page-break-inside: avoid;
+    }
+
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px 20px;
+      font-size: 9pt;
+      color: #3f3f46;
+    }
+
+    .chap-time {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      color: #71717a;
+      font-weight: 600;
+      margin-right: 6px;
+      font-size: 8.5pt;
+    }
+
+    h2.chapter-heading {
+      font-size: 13pt;
+      font-weight: 700;
+      color: #09090b;
+      border-bottom: 1px solid #e4e4e7;
+      padding-bottom: 5px;
+      margin: 20px 0 11px 0;
+      page-break-after: avoid;
+      display: flex;
+      align-items: baseline;
+      gap: 9px;
+    }
+
+    h2.chapter-heading .ch-tag {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 8.8pt;
+      font-weight: 600;
+      color: #3f3f46;
+      background: #f4f4f5;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    .turn {
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+
+    .turn-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .ts {
+      font-family: "SF Mono", Menlo, Consolas, monospace;
+      font-size: 8.2pt;
+      color: #71717a;
+      background: #f4f4f5;
+      padding: 1px 6px;
+      border-radius: 3px;
+    }
+
+    .speaker { font-size: 9.3pt; font-weight: 700; color: #18181b; }
+    .spk-host { color: #52525b; }
+    .spk-guest-1, .spk-guest-2, .spk-guest-3, .spk-guest-4 { color: #09090b; }
+
+    .turn p {
+      margin: 0;
+      text-align: justify;
+      color: #18181b;
+    }
+
+    .note-footer {
+      margin-top: 18px;
+      padding-top: 10px;
+      border-top: 1px solid #e4e4e7;
+      font-size: 8.5pt;
+      color: #71717a;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="doc-header">
+    <div class="kicker">{{SHOW_NAME}} · {{DATE_AND_DURATION}}</div>
+    <h1 class="doc-title">{{ZH_TITLE}}</h1>
+    <div class="doc-subtitle">{{ORIGINAL_TITLE}}</div>
+    <div class="meta-line">
+      <strong>嘉宾：</strong>{{GUESTS}}<span class="sep">|</span><strong>出处：</strong><a href="{{SOURCE_URL}}">{{SOURCE_URL}}</a>
+    </div>
+  </div>
+
+  <div class="highlights-box">
+    <h2>核心看点</h2>
+    <ul>
+      <li>{{TAKEAWAY_1}}</li>
+    </ul>
+  </div>
+
+  <div class="chapters-strip">
+    <div class="chapters-grid">
+      <div><span class="chap-time">00:00</span>{{CHAPTER_1_TITLE}}</div>
+    </div>
+  </div>
+
+  <h2 class="chapter-heading"><span class="ch-tag">00:00</span>{{CHAPTER_1_TITLE}}</h2>
+
+  <div class="turn">
+    <div class="turn-meta"><span class="ts">00:00</span><span class="speaker spk-guest-1">{{SPEAKER_NAME}}</span></div>
+    <p>{{TRANSLATED_PARAGRAPH}}</p>
+  </div>
+
+  <div class="note-footer">
+    本文档根据官方文字稿完整翻译整理（保留原始英文专有名词与核心技术术语）· 原始出处：{{SOURCE_URL}}
+  </div>
+</body>
+</html>
